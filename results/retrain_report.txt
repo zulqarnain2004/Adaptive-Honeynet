@@ -1,0 +1,68 @@
+
+
+=== Resuming after CORAL crash (n_jobs=8) ===
+Loading previously trained v2 models...
+Re-deriving feature matrices (fast, no retraining)...
+Subsampled: UNSW=300,000 rows, CIC=300,000 rows
+
+=== Cross-dataset generalization: BASELINE (no domain adaptation) ===
+UNSW-trained -> CIC test: ROC-AUC = 0.4082
+CIC-trained -> UNSW test: ROC-AUC = 0.2695
+
+=== Cross-dataset generalization: WITH CORAL domain adaptation ===
+Merged training set: 600,000 rows
+Merged-model on CIC test: ROC-AUC = 0.9841
+Merged-model on aligned-UNSW test: ROC-AUC = 0.9977
+
+=== Anomaly module: fit + recalibrate ===
+Anomaly module recall BEFORE recalibration: 0.5204
+Anomaly module recall AFTER recalibration: 0.9020
+
+=== Resuming after CORAL crash (n_jobs=8) ===
+Loading previously trained v2 models...
+Re-deriving feature matrices (fast, no retraining)...
+Subsampled: UNSW=300,000 rows, CIC=300,000 rows
+
+=== Cross-dataset generalization: BASELINE (no domain adaptation) ===
+UNSW-trained -> CIC test: ROC-AUC = 0.4082
+CIC-trained -> UNSW test: ROC-AUC = 0.2695
+
+=== Cross-dataset generalization: WITH CORAL domain adaptation ===
+(Proper held-out evaluation: alignment + model fit on TRAIN splits only,
+ evaluated on TEST splits the model/alignment never saw.)
+Merged TRAINING set: 480,000 rows (held-out test sets excluded)
+Merged-model on HELD-OUT CIC test: ROC-AUC = 0.9810
+Merged-model on HELD-OUT aligned-UNSW test: ROC-AUC = 0.9967
+
+=== Anomaly module: fit + recalibrate ===
+Anomaly module recall BEFORE recalibration: 0.5204
+Anomaly module recall AFTER recalibration: 0.9020
+
+=== Resuming after CORAL crash (n_jobs=8) ===
+Loading previously trained v2 models...
+Re-deriving feature matrices (fast, no retraining)...
+Subsampled: UNSW=300,000 rows, CIC=300,000 rows
+
+=== Cross-dataset generalization: BASELINE (no domain adaptation) ===
+UNSW-trained -> CIC test: ROC-AUC = 0.4082
+CIC-trained -> UNSW test: ROC-AUC = 0.2695
+
+=== Cross-dataset generalization: WITH CORAL domain adaptation ===
+(Proper held-out evaluation: alignment + model fit on TRAIN splits only,
+ evaluated on TEST splits the model/alignment never saw.)
+Merged TRAINING set: 480,000 rows (held-out test sets excluded)
+Merged-model on HELD-OUT CIC test: ROC-AUC = 0.9810
+Merged-model on HELD-OUT aligned-UNSW test: ROC-AUC = 0.9967
+
+=== Cross-dataset generalization: CORAL ZERO-SHOT (matches baseline's design) ===
+(Classifier trained ONLY on aligned UNSW labels — zero CIC label exposure —
+ then evaluated on real CIC. This is the actual test of whether CORAL
+ alignment enables transfer, matching the baseline's zero-shot framing.)
+CORAL zero-shot, UNSW(aligned)-trained -> CIC held-out test: ROC-AUC = 0.6368
+(compare to BASELINE UNSW-trained -> CIC test: ROC-AUC = 0.4082)
+CORAL zero-shot, CIC(aligned)-trained -> UNSW held-out test: ROC-AUC = 0.5765
+(compare to BASELINE CIC-trained -> UNSW test: ROC-AUC = 0.2695)
+
+=== Anomaly module: fit + recalibrate ===
+Anomaly module recall BEFORE recalibration: 0.5204
+Anomaly module recall AFTER recalibration: 0.9020
