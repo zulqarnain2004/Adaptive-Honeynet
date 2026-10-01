@@ -1,0 +1,97 @@
+CROSS-DATASET VALIDATION FINDINGS (NFR-8)
+==========================================
+
+Direction 1: Train on UNSW-NB15 (common features) -> Test on CIC-IDS2018
+  Accuracy: 0.6329 | Precision: 0.0261 | Recall: 0.0231 | F1: 0.0245
+  ROC-AUC: 0.3569 | False Positive Rate: 0.2149
+
+Direction 2: Train on CIC-IDS2018 (common features) -> Test on UNSW-NB15
+  Accuracy: 0.8550 | Precision: 0.0047 | Recall: 0.0095 | F1: 0.0063
+  ROC-AUC: 0.2373 | False Positive Rate: 0.1020
+
+FINDING: Cross-dataset generalization FAILS in both directions (ROC-AUC
+well below 0.5 = worse than random, not just weak).
+
+ROOT CAUSE (confirmed via feature-mean analysis, not a code bug):
+The two datasets contain fundamentally different attack taxonomies.
+- UNSW-NB15 attacks (Fuzzers, Exploits, Shellcode, Reconnaissance, etc.)
+  are predominantly low-volume, single-connection probes.
+- CIC-IDS2018 attacks in this project's scope (DDoS, Bruteforce, Botnet)
+  are predominantly high-volume, TCP-heavy floods.
+
+Concrete evidence: total_fwd_packets is LOWER for attacks than benign in
+UNSW-NB15, but MUCH HIGHER for attacks than benign in CIC-IDS2018.
+fwd_mean_pkt_size, protocol_tcp/udp skew, and duration_sec show the same
+inverted-direction pattern. A model trained on one dataset's attack
+"signature" actively learns the opposite of the other dataset's pattern.
+
+IMPLICATION FOR THE PROJECT:
+This validates the project's live/red-team data collection plan (Phases
+8-11) as necessary, not optional — neither benchmark dataset alone
+represents the full space of attacks the live honeypot will actually
+face. Cross-dataset generalization between static, differently-sourced
+benchmark datasets is a known hard problem in NIDS literature; this
+result is consistent with that literature, not an anomaly specific to
+this pipeline.
+
+STATUS UPDATE (post-Phase-3, tested): src/domain_adaptation.py implements
+per-source standardization + CORAL correlation alignment as a candidate
+mitigation. It was tested against a SYNTHETIC reproduction of this exact
+failure pattern (a feature whose relationship to the label has opposite
+sign across two domains, plus a scale/offset shift, mirroring the
+documented total_fwd_packets / fwd_mean_pkt_size / duration_sec
+inversions above).
+
+RESULT: CORAL alignment did NOT recover generalization in the sign-
+inverted case (ROC-AUC stayed ~0.003 in both directions, before and
+after alignment). A control run confirmed why: a matched scale/offset
+shift WITHOUT a sign inversion never breaks generalization in the first
+place (ROC-AUC ~1.0 with no adaptation at all, since ROC-AUC depends
+only on rank-ordering, not scale). CORAL and similar covariance-
+alignment techniques align how features co-vary WITH EACH OTHER across
+domains, not how a feature relates to the LABEL — so they structurally
+cannot repair a genuine sign-inverted feature-label relationship, which
+is what this dataset pair actually has.
+
+CONCLUSION (superseded — see REAL DATA RESULT below): the synthetic test
+above modeled a worst-case scenario (a single feature with a pure sign
+inversion). Real data has 18 features, not one, and evidently not all of
+them are sign-inverted — so this synthetic-only conclusion turned out to
+be too pessimistic. Kept here for the record of what was tested and why,
+but do not cite the "CORAL cannot help at all" framing below without the
+real-data correction that follows.
+
+=== REAL DATA RESULT (retrained on actual UNSW-NB15 / CIC-IDS2018, held-out
+evaluation, 300K-row subsample per dataset for tractable retraining) ===
+
+Two properly held-out evaluations were run: BASELINE (train on one
+dataset only, zero exposure to the other, matches the original finding
+above) and CORAL ZERO-SHOT (same design, but the training data is first
+CORAL-aligned to the target dataset's covariance structure — critically,
+still zero label exposure to the target dataset, so this is a fair
+apples-to-apples comparison to BASELINE, not the leaked/mixed-training
+evaluation from an earlier draft of this pipeline).
+
+                     BASELINE     CORAL ZERO-SHOT   Change
+UNSW -> CIC:         0.4082       0.6368            +0.23 (worse-than-random -> meaningfully better-than-random)
+CIC -> UNSW:         0.2695       0.5765            +0.31 (badly worse-than-random -> roughly random / weakly useful)
+
+CORRECTED CONCLUSION: CORAL domain adaptation DOES provide a real,
+measurable improvement on the real datasets — it is not the complete
+non-fix the single-feature synthetic test suggested. Most likely
+explanation: not all 18 features have an inverted feature-label
+relationship, and CORAL can exploit the ones that don't (or are only
+partially inverted) to improve overall separability, even though it
+cannot repair whichever features ARE genuinely inverted.
+
+That said, CORAL zero-shot performance (0.64, 0.58) remains far below
+each dataset's own same-domain accuracy (UNSW: 99.86% ROC-AUC, CIC:
+98.16% ROC-AUC) — this is a real improvement, not a solved problem.
+0.58 in particular is only marginally better than chance. The practical
+conclusion is unchanged: CORAL alone is not sufficient for production-
+grade cross-domain generalization, and the live/red-team data collection
+plan remains necessary to establish real ground truth — but CORAL (or a
+similar domain-adaptation preprocessing step) is now a legitimate,
+evidence-backed component to keep in the pipeline as a partial mitigation
+alongside that plan, not a discarded dead end.
+
