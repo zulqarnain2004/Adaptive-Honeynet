@@ -1,0 +1,97 @@
+{
+  "experiment": "multi_agent_honeypots",
+  "train_episodes": 600,
+  "eval_episodes_per_seed": 60,
+  "seeds": [
+    0,
+    1
+  ],
+  "attackers": 3,
+  "zones": 6,
+  "results": {
+    "1_honeypots": {
+      "never_move": {
+        "mean_team_reward": 12.283333333333333,
+        "ci95": 0.555333333333333,
+        "mean_engaged_per_step": 0.34055555555555556,
+        "mean_fingerprints": 2.716666666666667,
+        "mean_moves": 0.0,
+        "mean_refused_moves": 0.0
+      },
+      "greedy_all_follow_hottest": {
+        "mean_team_reward": 30.36333333333334,
+        "ci95": 0.39199999999999857,
+        "mean_engaged_per_step": 0.7031944444444445,
+        "mean_fingerprints": 2.208333333333333,
+        "mean_moves": 13.008333333333333,
+        "mean_refused_moves": 0.0
+      },
+      "coordinated_heuristic": {
+        "mean_team_reward": 31.558333333333337,
+        "ci95": 0.8722000000000004,
+        "mean_engaged_per_step": 0.7186111111111111,
+        "mean_fingerprints": 2.1916666666666664,
+        "mean_moves": 12.458333333333332,
+        "mean_refused_moves": 0.0
+      },
+      "dqn_shared": {
+        "mean_team_reward": 24.16666666666667,
+        "ci95": 0.8101333333333381,
+        "mean_engaged_per_step": 0.5536111111111112,
+        "mean_fingerprints": 2.666666666666667,
+        "mean_moves": 2.625,
+        "mean_refused_moves": 0.0
+      },
+      "dqn_shared_masked": {
+        "mean_team_reward": 24.16666666666667,
+        "ci95": 0.8101333333333381,
+        "mean_engaged_per_step": 0.5536111111111112,
+        "mean_fingerprints": 2.666666666666667,
+        "mean_moves": 2.625,
+        "mean_refused_moves": 0.0
+      }
+    },
+    "3_honeypots": {
+      "never_move": {
+        "mean_team_reward": 29.96666666666667,
+        "ci95": 2.2540000000000004,
+        "mean_engaged_per_step": 0.846111111111111,
+        "mean_fingerprints": 6.933333333333334,
+        "mean_moves": 0.0,
+        "mean_refused_moves": 0.0
+      },
+      "greedy_all_follow_hottest": {
+        "mean_team_reward": 29.693333333333324,
+        "ci95": 1.6790666666666645,
+        "mean_engaged_per_step": 1.0515277777777778,
+        "mean_fingerprints": 6.358333333333333,
+        "mean_moves": 6.308333333333334,
+        "mean_refused_moves": 118.0
+      },
+      "coordinated_heuristic": {
+        "mean_team_reward": 50.123333333333335,
+        "ci95": 0.5161333333333303,
+        "mean_engaged_per_step": 1.2212500000000002,
+        "mean_fingerprints": 6.925000000000001,
+        "mean_moves": 5.941666666666666,
+        "mean_refused_moves": 0.0
+      },
+      "dqn_shared": {
+        "mean_team_reward": 30.22416666666664,
+        "ci95": 0.2009000000000088,
+        "mean_engaged_per_step": 0.9355555555555557,
+        "mean_fingerprints": 7.091666666666667,
+        "mean_moves": 1.3916666666666666,
+        "mean_refused_moves": 40.775
+      },
+      "dqn_shared_masked": {
+        "mean_team_reward": 36.120000000000005,
+        "ci95": 4.756266666666651,
+        "mean_engaged_per_step": 0.9644444444444444,
+        "mean_fingerprints": 6.983333333333333,
+        "mean_moves": 1.9916666666666667,
+        "mean_refused_moves": 0.0
+      }
+    }
+  }
+}
