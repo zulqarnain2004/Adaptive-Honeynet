@@ -1,0 +1,13 @@
+duration_sec
+total_fwd_packets
+total_bwd_packets
+total_fwd_bytes
+total_bwd_bytes
+fwd_mean_pkt_size
+bwd_mean_pkt_size
+fwd_iat_mean_ms
+bwd_iat_mean_ms
+protocol_icmp
+protocol_other
+protocol_tcp
+protocol_udp
