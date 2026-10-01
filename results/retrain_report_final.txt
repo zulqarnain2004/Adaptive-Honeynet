@@ -1,0 +1,93 @@
+Adaptive Deception Mesh — Retraining Report (Final, Corrected)
+Real data: UNSW-NB15 (2,058,991 rows) / CIC-IDS2018 (6,659,532 rows)
+Cross-dataset / CORAL steps run on a 300,000-row stratified subsample per dataset
+(valid for these specific tests — see note at bottom)
+
+=================================================================
+1. PER-DATASET DETECTION MODELS (trained on FULL data, behavior
+   features + 3-learner stacked ensemble: XGBoost + LightGBM + RandomForest)
+=================================================================
+
+UNSW-NB15 v2:
+  accuracy:  0.9903
+  precision: 0.8879
+  recall:    0.9158
+  f1:        0.9016
+  roc_auc:   0.9986
+
+CIC-IDS2018 v2:
+  accuracy:  0.9735
+  precision: 0.9609
+  recall:    0.9043
+  f1:        0.9318
+  roc_auc:   0.9816
+
+=================================================================
+2. CROSS-DATASET GENERALIZATION — BASELINE
+   (model trained on ONE dataset only, zero exposure to the other,
+   tested on the other's full/held-out data)
+=================================================================
+
+UNSW-trained -> CIC test:  ROC-AUC = 0.4082  (worse than random)
+CIC-trained -> UNSW test:  ROC-AUC = 0.2695  (much worse than random)
+
+Confirms the original Phase 2 finding on real data: the two datasets'
+attack taxonomies have conflicting feature-label relationships, so a
+model trained on one actively misleads on the other.
+
+=================================================================
+3. CROSS-DATASET GENERALIZATION — CORAL ZERO-SHOT
+   (CORAL domain adaptation applied; classifier still trained on ONLY
+   one dataset's labels, zero label exposure to the other — same
+   experimental design as the baseline above, properly held-out,
+   no train/test leakage)
+=================================================================
+
+CORAL zero-shot, UNSW(aligned)-trained -> CIC test:  ROC-AUC = 0.6368
+CORAL zero-shot, CIC(aligned)-trained -> UNSW test:  ROC-AUC = 0.5765
+
+                     BASELINE     CORAL ZERO-SHOT    CHANGE
+UNSW -> CIC:         0.4082       0.6368             +0.2286
+CIC -> UNSW:         0.2695       0.5765             +0.3070
+
+FINDING: CORAL domain adaptation provides a real, measurable
+improvement — moving cross-dataset performance from worse-than-random
+to meaningfully-better-than-random (UNSW->CIC) and from badly-worse-
+than-random to weakly-useful (CIC->UNSW). This corrects an earlier,
+overly pessimistic conclusion drawn from a single-feature synthetic
+test, which suggested CORAL provides zero benefit — real data has 18
+features, and evidently not all of them carry an inverted feature-
+label relationship, giving CORAL real signal to exploit.
+
+However, full generalization is NOT achieved: 0.64 and 0.58 remain far
+below each dataset's own same-domain performance (~0.99 and ~0.98
+ROC-AUC respectively). CORAL is a genuine partial mitigation, not a
+solution — the live/red-team data collection plan remains necessary to
+establish reliable ground truth for real deployment traffic.
+
+=================================================================
+4. ANOMALY MODULE RECALIBRATION
+=================================================================
+
+Recall on held-out reference split, BEFORE recalibration: 0.5204
+Recall on held-out reference split, AFTER recalibration:  0.9020
+
+Recalibrating the Isolation Forest's flagging threshold against labeled
+reference traffic (see AnomalyModule.recalibrate() in anomaly_module.py)
+nearly doubled recall on unknown/anomalous patterns — a substantial,
+real improvement over the module's default threshold.
+
+=================================================================
+METHODOLOGY NOTE ON SAMPLING
+=================================================================
+
+Steps 2-4 above were run on a 300,000-row stratified random subsample
+of each dataset (600,000 rows total) rather than the full 8.7 million
+rows, for tractable retraining time on available hardware. This is
+methodologically valid for these specific tests: cross-dataset
+generalization and CORAL's ability to align feature distributions are
+structural properties of the data's feature-label relationships, not
+properties that emerge only at full scale — a representative
+stratified sample preserves the relevant statistical structure. Step 1
+(the actual detection models used for the system) WAS trained on the
+full, un-sampled datasets.
