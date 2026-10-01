@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: unless-stopped
+
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - redis
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - MODEL_VERSION=auto
+      - RL_TRAIN_EPISODES=800
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results:ro
+    restart: unless-stopped
