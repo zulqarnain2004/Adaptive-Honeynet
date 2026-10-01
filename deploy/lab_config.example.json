@@ -1,0 +1,10 @@
+{
+  "mgmt_networks": ["10.99.0.0/24"],
+  "zones": [
+    {"id": 0, "name": "web", "networks": ["10.10.0.0/28"], "decoy": "10.20.0.10", "ports": [80, 443, 22]},
+    {"id": 1, "name": "database", "networks": ["10.10.0.16/28"], "decoy": "10.20.0.11", "ports": [3306, 22], "criticality": "high"},
+    {"id": 2, "name": "users", "networks": ["10.10.0.32/27"], "decoy": "10.20.0.12", "ports": [21, 22, 445]},
+    {"id": 3, "name": "admin", "networks": ["10.10.0.64/28"], "decoy": "10.20.0.13", "ports": [22, 23, 6379]},
+    {"id": 4, "name": "dmz", "networks": ["10.10.0.80/28"], "decoy": "10.20.0.14", "ports": [80, 22, 21]}
+  ]
+}
