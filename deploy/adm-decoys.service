@@ -1,0 +1,16 @@
+[Unit]
+Description=Adaptive Deception Mesh low interaction decoys
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=CONFIG=/opt/adm/deploy/lab_config.json
+Environment=LOG_DIR=/var/lib/adm/decoy_logs
+WorkingDirectory=/opt/adm
+ExecStart=/opt/adm/deploy/decoys_setup.sh ${CONFIG} ${LOG_DIR}
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
