@@ -1,0 +1,195 @@
+{
+  "experiment": "adversarial_robustness_synthetic",
+  "robustness": {
+    "0.25": {
+      "fgsm_transfer": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.8633333333333333,
+        "evasion_rate": 0.10996563573883161,
+        "median_perturbation_in_std": 0.25000000000000006,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.10996563573883161
+      },
+      "pgd_transfer": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.8633333333333333,
+        "evasion_rate": 0.10996563573883161,
+        "median_perturbation_in_std": 0.25000000000000006,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.10996563573883161
+      },
+      "blackbox_search": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.8433333333333334,
+        "evasion_rate": 0.13058419243986255,
+        "median_perturbation_in_std": 0.25000000000000006,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.13058419243986255,
+        "queries_used": 120
+      }
+    },
+    "0.5": {
+      "fgsm_transfer": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.67,
+        "evasion_rate": 0.30927835051546393,
+        "median_perturbation_in_std": 0.5000000000000001,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.30927835051546393
+      },
+      "pgd_transfer": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.6733333333333333,
+        "evasion_rate": 0.30584192439862545,
+        "median_perturbation_in_std": 0.5000000000000001,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.30584192439862545
+      },
+      "blackbox_search": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.6466666666666666,
+        "evasion_rate": 0.3333333333333333,
+        "median_perturbation_in_std": 0.5000000000000001,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.3333333333333333,
+        "queries_used": 120
+      }
+    },
+    "1.0": {
+      "fgsm_transfer": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.25,
+        "evasion_rate": 0.7422680412371134,
+        "median_perturbation_in_std": 1.0000000000000002,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.7422680412371134
+      },
+      "pgd_transfer": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.23666666666666666,
+        "evasion_rate": 0.7560137457044673,
+        "median_perturbation_in_std": 1.0000000000000002,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.7560137457044673
+      },
+      "blackbox_search": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.20666666666666667,
+        "evasion_rate": 0.7869415807560137,
+        "median_perturbation_in_std": 1.0,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.7869415807560137,
+        "queries_used": 120
+      }
+    },
+    "2.0": {
+      "fgsm_transfer": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.0033333333333333335,
+        "evasion_rate": 0.9965635738831615,
+        "median_perturbation_in_std": 2.0,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.9965635738831615
+      },
+      "pgd_transfer": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.0033333333333333335,
+        "evasion_rate": 0.9965635738831615,
+        "median_perturbation_in_std": 2.0,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.9965635738831615
+      },
+      "blackbox_search": {
+        "n_attacks": 300,
+        "recall_before": 0.97,
+        "recall_after": 0.0033333333333333335,
+        "evasion_rate": 0.9965635738831615,
+        "median_perturbation_in_std": 1.9714514401290906,
+        "evaded_but_escalated_or_anomalous": 0.0,
+        "residual_undetected_rate": 0.9965635738831615,
+        "queries_used": 120
+      }
+    }
+  },
+  "adversarial_training": {
+    "0.5": {
+      "baseline": {
+        "recall_clean": 0.97,
+        "worst_recall_after_attack": 0.6333333333333333,
+        "worst_evasion_rate": 0.3470790378006873
+      },
+      "adversarially_trained": {
+        "recall_clean": 1.0,
+        "worst_recall_after_attack": 0.8866666666666667,
+        "worst_evasion_rate": 0.11333333333333333
+      }
+    },
+    "1.0": {
+      "baseline": {
+        "recall_clean": 0.97,
+        "worst_recall_after_attack": 0.20333333333333334,
+        "worst_evasion_rate": 0.7903780068728522
+      },
+      "adversarially_trained": {
+        "recall_clean": 1.0,
+        "worst_recall_after_attack": 0.4633333333333333,
+        "worst_evasion_rate": 0.5366666666666666
+      }
+    }
+  },
+  "move_bait_probe": {
+    "cooldown=0,reserve=0.0": {
+      "flows": 200,
+      "moves": 199,
+      "moves_per_100_flows": 99.5,
+      "min_resource_budget": 0.0,
+      "moves_refused_by_guard": 0
+    },
+    "cooldown=0,reserve=0.3": {
+      "flows": 200,
+      "moves": 17,
+      "moves_per_100_flows": 8.5,
+      "min_resource_budget": 0.2000000000000002,
+      "moves_refused_by_guard": 149
+    },
+    "cooldown=10,reserve=0.0": {
+      "flows": 200,
+      "moves": 19,
+      "moves_per_100_flows": 9.5,
+      "min_resource_budget": 0.09000000000000116,
+      "moves_refused_by_guard": 144
+    },
+    "cooldown=10,reserve=0.3": {
+      "flows": 200,
+      "moves": 17,
+      "moves_per_100_flows": 8.5,
+      "min_resource_budget": 0.2050000000000011,
+      "moves_refused_by_guard": 146
+    },
+    "cooldown=25,reserve=0.0": {
+      "flows": 200,
+      "moves": 8,
+      "moves_per_100_flows": 4.0,
+      "min_resource_budget": 0.9,
+      "moves_refused_by_guard": 153
+    },
+    "cooldown=25,reserve=0.3": {
+      "flows": 200,
+      "moves": 8,
+      "moves_per_100_flows": 4.0,
+      "min_resource_budget": 0.9,
+      "moves_refused_by_guard": 153
+    }
+  }
+}
