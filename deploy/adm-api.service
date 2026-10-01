@@ -1,0 +1,18 @@
+[Unit]
+Description=Adaptive Deception Mesh API and pipeline
+After=network-online.target adm-decoys.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=ADM_ZONE_CONFIG=/opt/adm/deploy/lab_config.json
+Environment=ADM_START_DECOYS=0
+Environment=ADM_LIVE_ENFORCEMENT=0
+Environment=RL_TRAIN_EPISODES=800
+WorkingDirectory=/opt/adm
+ExecStart=/usr/bin/uvicorn src.api_server:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
