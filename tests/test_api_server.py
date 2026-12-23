@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import src.api_server as api_server
+from src.decoys import SERVICE_DEFAULT_PORTS
 from src.model_artifacts import save_v2_artifacts, v1_filenames, v2_filenames
 from tests.test_model_artifacts import (
     FEATURE_NAMES, _anomaly, _data, _fit_ensemble, _make_legacy, _write_v1,
@@ -96,6 +97,12 @@ def test_decoys_can_be_started_and_touched_over_real_sockets(api_env, parts, mon
     import socket
 
     _write_model(api_env, parts)
+    config = json.loads(json.dumps(ZONE_CONFIG))
+    for zone in config["zones"]:
+        zone["ports"] = []
+    (api_env / "zones.json").write_text(json.dumps(config))
+    for service in ("http", "ssh"):
+        monkeypatch.setitem(SERVICE_DEFAULT_PORTS, service, 0)
     monkeypatch.setenv("ADM_START_DECOYS", "1")
     monkeypatch.setenv("ADM_DECOY_BIND", "127.0.0.1")
     with TestClient(api_server.app) as client:
