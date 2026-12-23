@@ -1,5 +1,6 @@
 import csv
 import subprocess
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -143,5 +144,5 @@ def test_presets_expand_with_target_and_reject_unknown():
 def test_attack_cli_runs_real_subprocess_and_writes_ledger(tmp_path):
     ledger = tmp_path / "cli.csv"
     code = attack_main(["--name", "echo_test", "--target", "127.0.0.1", "--src-ip", "127.0.0.1",
-                        "--ledger", str(ledger), "echo", "127.0.0.1"])
+                        "--ledger", str(ledger), "--", sys.executable, "-c", "pass", "127.0.0.1"])
     assert code == 0 and read_ledger(ledger)[0].name == "echo_test"
